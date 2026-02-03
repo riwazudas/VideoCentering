@@ -1,0 +1,134 @@
+/* Video Element Centering Extension Styles */
+
+#vec-selection-highlight {
+  position: absolute;
+  border: 3px solid #4285f4;
+  background: rgba(66, 133, 244, 0.15);
+  pointer-events: none;
+  z-index: 2147483647;
+  display: none;
+  box-sizing: border-box;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.8) inset,
+              0 0 10px rgba(66, 133, 244, 0.6);
+  transition: all 0.1s ease-out;
+}
+
+#vec-help-overlay {
+  pointer-events: none !important;
+}
+
+#vec-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 2147483645;
+  cursor: pointer;
+}
+
+#vec-zoom-container {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2147483647;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: auto;
+}
+
+#vec-zoom-container:hover {
+  opacity: 1 !important;
+}
+
+/* Standard range input styling */
+#vec-zoom-container input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* WebKit browsers (Chrome, Safari, Edge) - Track */
+#vec-zoom-container input[type="range"]::-webkit-slider-track {
+  width: 100%;
+  height: 8px;
+  background: #e0e0e0;
+  border-radius: 4px;
+}
+
+/* WebKit browsers - Thumb */
+#vec-zoom-container input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #4285f4;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: background 0.2s, box-shadow 0.2s;
+  margin-top: 0;
+}
+
+#vec-zoom-container input[type="range"]::-webkit-slider-thumb:hover {
+  background: #3367d6;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+#vec-zoom-container input[type="range"]::-webkit-slider-thumb:active {
+  background: #2851a3;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* Firefox - Track */
+#vec-zoom-container input[type="range"]::-moz-range-track {
+  width: 100%;
+  height: 8px;
+  background: #e0e0e0;
+  border-radius: 4px;
+  border: none;
+}
+
+/* Firefox - Thumb */
+#vec-zoom-container input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: none;
+  border-radius: 50%;
+  background: #4285f4;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+#vec-zoom-container input[type="range"]::-moz-range-thumb:hover {
+  background: #3367d6;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+#vec-zoom-container input[type="range"]::-moz-range-thumb:active {
+  background: #2851a3;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* Remove old vertical slider styles that don't work */
+
+/* Ensure selected element stays interactive and visible */
+[style*="z-index: 2147483646"] {
+  pointer-events: auto !important;
+  isolation: isolate !important;
+  position: relative !important;
+}
+
+/* Force selected element to be on top of everything */
+body [style*="z-index: 2147483646"] {
+  z-index: 2147483646 !important;
+}
+
+/* Smooth transitions for better UX */
+.vec-transitioning {
+  transition: transform 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+}

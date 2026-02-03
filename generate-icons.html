@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Icon Generator</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: #f5f5f5;
+      padding: 20px;
+    }
+    .container {
+      background: white;
+      padding: 40px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    h1 { margin-top: 0; color: #333; }
+    .icons {
+      display: flex;
+      gap: 30px;
+      margin: 30px 0;
+      justify-content: center;
+    }
+    .icon-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    canvas {
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+    button {
+      background: #4285f4;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      margin: 5px;
+    }
+    button:hover {
+      background: #3367d6;
+    }
+    .info {
+      margin-top: 20px;
+      padding: 15px;
+      background: #e8f0fe;
+      border-radius: 4px;
+      font-size: 14px;
+      color: #1967d2;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎯 Video Element Centering - Icon Generator</h1>
+    <p>Generate icons for the Chrome extension</p>
+    
+    <div class="icons">
+      <div class="icon-box">
+        <canvas id="icon16" width="16" height="16"></canvas>
+        <span>16x16</span>
+        <button onclick="downloadIcon('icon16', 16)">Download</button>
+      </div>
+      <div class="icon-box">
+        <canvas id="icon48" width="48" height="48"></canvas>
+        <span>48x48</span>
+        <button onclick="downloadIcon('icon48', 48)">Download</button>
+      </div>
+      <div class="icon-box">
+        <canvas id="icon128" width="128" height="128"></canvas>
+        <span>128x128</span>
+        <button onclick="downloadIcon('icon128', 128)">Download</button>
+      </div>
+    </div>
+    
+    <button onclick="downloadAll()" style="background: #34a853; font-weight: bold;">
+      📦 Download All Icons
+    </button>
+    
+    <div class="info">
+      💡 Click individual download buttons or "Download All" to save the icons.
+      <br>Place them in the <code>icons/</code> folder of your extension.
+    </div>
+  </div>
+
+  <script>
+    function drawIcon(canvasId, size) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext('2d');
+      
+      // Clear canvas
+      ctx.clearRect(0, 0, size, size);
+      
+      // Background
+      const gradient = ctx.createLinearGradient(0, 0, size, size);
+      gradient.addColorStop(0, '#4285f4');
+      gradient.addColorStop(1, '#3367d6');
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, size, size);
+      
+      // Scale factor
+      const scale = size / 16;
+      
+      // Draw target/crosshair icon
+      ctx.strokeStyle = 'white';
+      ctx.fillStyle = 'white';
+      ctx.lineWidth = Math.max(1, scale * 0.8);
+      
+      // Outer circle
+      ctx.beginPath();
+      ctx.arc(size / 2, size / 2, size * 0.35, 0, Math.PI * 2);
+      ctx.stroke();
+      
+      // Inner circle
+      ctx.beginPath();
+      ctx.arc(size / 2, size / 2, size * 0.15, 0, Math.PI * 2);
+      ctx.fill();
+      
+      // Crosshair lines
+      const lineLength = size * 0.25;
+      const centerOffset = size * 0.42;
+      
+      // Top line
+      ctx.beginPath();
+      ctx.moveTo(size / 2, size / 2 - centerOffset);
+      ctx.lineTo(size / 2, size / 2 - centerOffset + lineLength);
+      ctx.stroke();
+      
+      // Bottom line
+      ctx.beginPath();
+      ctx.moveTo(size / 2, size / 2 + centerOffset);
+      ctx.lineTo(size / 2, size / 2 + centerOffset - lineLength);
+      ctx.stroke();
+      
+      // Left line
+      ctx.beginPath();
+      ctx.moveTo(size / 2 - centerOffset, size / 2);
+      ctx.lineTo(size / 2 - centerOffset + lineLength, size / 2);
+      ctx.stroke();
+      
+      // Right line
+      ctx.beginPath();
+      ctx.moveTo(size / 2 + centerOffset, size / 2);
+      ctx.lineTo(size / 2 + centerOffset - lineLength, size / 2);
+      ctx.stroke();
+    }
+    
+    function downloadIcon(canvasId, size) {
+      const canvas = document.getElementById(canvasId);
+      const link = document.createElement('a');
+      link.download = `icon${size}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+    
+    function downloadAll() {
+      setTimeout(() => downloadIcon('icon16', 16), 100);
+      setTimeout(() => downloadIcon('icon48', 48), 300);
+      setTimeout(() => downloadIcon('icon128', 128), 500);
+    }
+    
+    // Draw all icons on load
+    window.onload = () => {
+      drawIcon('icon16', 16);
+      drawIcon('icon48', 48);
+      drawIcon('icon128', 128);
+    };
+  </script>
+</body>
+</html>
